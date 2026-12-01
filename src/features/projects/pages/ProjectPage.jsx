@@ -2,13 +2,11 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { Button, Utility } from '@visa/nova-react'
-import {
-  GenericArrowForwardTiny,
-  GenericCheckmarkTiny,
-  GenericDeleteTiny,
-  GenericFileDownloadTiny,
-} from '@visa/nova-icons-react'
+import { Button, IconButton, Stack } from '@mui/material'
+import AddIcon from '@mui/icons-material/AddOutlined'
+import DeleteIcon from '@mui/icons-material/DeleteOutlined'
+import FileDownloadIcon from '@mui/icons-material/FileDownloadOutlined'
+import FileUploadIcon from '@mui/icons-material/FileUploadOutlined'
 
 import { defaultSettings } from '../../../config/index.js'
 import {
@@ -16,7 +14,6 @@ import {
   importProject,
   projectActions,
   selectProjects,
-  selectSelectedProject,
 } from '../../../store/projectSlice.js'
 import { deleteProjectImages } from '../../../shared/utils/indexedDBUtils.js'
 
@@ -31,7 +28,6 @@ export default function ProjectPage() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const projects = useSelector(selectProjects)
-  const selectedProject = useSelector(selectSelectedProject)
 
   const tableSchema = [
     {
@@ -41,6 +37,7 @@ export default function ProjectPage() {
     {
       name: 'Number of Images',
       key: 'imagesCount',
+      mapper: row => String(row.imagesCount),
     },
     {
       name: 'Actions',
@@ -50,22 +47,28 @@ export default function ProjectPage() {
 
   function actionMapper(row) {
     return (
-      <Utility vFlex vFlexGrow vGap={10}>
-        <Button
-          colorScheme="secondary"
-          title="Select this project"
-          disabled={selectedProject?.id === row.id}
-          onClick={() => projectSelected(row.id)}
+      <Stack direction="row">
+        <IconButton
+          color="primary"
+          title="Export this project"
+          onClick={(event) => {
+            event.stopPropagation()
+            dispatch(downloadProject(row.id))
+          }}
         >
-          {selectedProject?.id === row.id ? <GenericCheckmarkTiny /> : <GenericArrowForwardTiny />}
-        </Button>
-        <Button title="Export this project" onClick={() => dispatch(downloadProject(row.id))}>
-          <GenericFileDownloadTiny />
-        </Button>
-        <Button title="Delete this project" onClick={() => deleteProject(row.id)}>
-          <GenericDeleteTiny />
-        </Button>
-      </Utility>
+          <FileDownloadIcon />
+        </IconButton>
+        <IconButton
+          color="error"
+          title="Delete this project"
+          onClick={(event) => {
+            event.stopPropagation()
+            deleteProject(row.id)
+          }}
+        >
+          <DeleteIcon />
+        </IconButton>
+      </Stack>
     )
   }
 
@@ -99,24 +102,22 @@ export default function ProjectPage() {
   return (
     <>
       {popup && <NewProjectPopup onClose={popupClosed} />}
-      <Utility
-        vFlex
-        vFlexRow
-        vGap={10}
-        vMarginBottom={10}
-      >
-        <Button onClick={() => setPopup(true)}>
-          Create New Project
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', mb: 3 }}>
+        <Button variant="contained" startIcon={<AddIcon />} onClick={() => setPopup(true)}>
+          Create Project
         </Button>
         <FileInput
           title="Import Project"
           accept=".pixels"
+          variant="outlined"
+          startIcon={<FileUploadIcon />}
           handler={file => dispatch(importProject(file))}
         />
-      </Utility>
+      </Stack>
       <Grid
         schema={tableSchema}
         data={projects}
+        onRowClick={row => projectSelected(row.id)}
       />
     </>
   )

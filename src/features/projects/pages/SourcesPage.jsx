@@ -1,5 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux'
 
+import { Stack } from '@mui/material'
+import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternateOutlined'
+
 import { projectActions, selectSelectedProject } from '../../../store/projectSlice.js'
 import { storeImage } from '../../../shared/utils/indexedDBUtils.js'
 
@@ -17,13 +20,16 @@ export default function SourcesPage() {
   }
 
   return (
-    <>
-      <FileInput
-        title="Add New File"
-        accept="image/*"
-        handler={fileSelected}
-      />
+    <Stack spacing={3}>
+      <div>
+        <FileInput
+          title="Add New File"
+          accept="image/*"
+          startIcon={<AddPhotoAlternateIcon />}
+          handler={fileSelected}
+        />
+      </div>
       <ImageView imageIdsOrUrls={currentProject.files ?? []} />
-    </>
+    </Stack>
   )
 }

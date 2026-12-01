@@ -1,6 +1,6 @@
-import { Table, TableWrapper, Tbody, Td, Th, Thead, Tr } from '@visa/nova-react'
+import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material'
 
-export default function Grid({ schema, data }) {
+export default function Grid({ schema, data, onRowClick }) {
 
   function formatCell(cell) {
     if (typeof cell !== 'number') {
@@ -13,40 +13,40 @@ export default function Grid({ schema, data }) {
 
   const heading = schema.map((column) => {
     return (
-      <Th scope="col" key={column.name}>
+      <TableCell key={column.name}>
         {column.name}
-      </Th>
+      </TableCell>
     )
   })
 
   const rows = data.map((row, id) => {
     const columns = schema.map((column) => {
       return (
-        <Td key={`${id}-${column.key}`}>
+        <TableCell key={`${id}-${column.key}`}>
           {formatCell(column.mapper ? column.mapper(row) : row[column.key])}
-        </Td>
+        </TableCell>
       )
     })
 
     return (
-      <Tr key={id}>
+      <TableRow key={id} hover={!!onRowClick} onClick={onRowClick && (() => onRowClick(row))}>
         {columns}
-      </Tr>
+      </TableRow>
     )
   })
 
   return (
-    <TableWrapper>
-      <Table alternate>
-        <Thead>
-          <Tr>
+    <TableContainer component={Paper} variant="outlined">
+      <Table size="small">
+        <TableHead>
+          <TableRow>
             {heading}
-          </Tr>
-        </Thead>
-        <Tbody>
+          </TableRow>
+        </TableHead>
+        <TableBody>
           {rows}
-        </Tbody>
+        </TableBody>
       </Table>
-    </TableWrapper>
+    </TableContainer>
   )
 }

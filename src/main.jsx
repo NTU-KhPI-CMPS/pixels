@@ -2,13 +2,11 @@ import React, { lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { CssBaseline, ThemeProvider } from '@mui/material'
 
+import { theme } from './theme.js'
 import App from './App.jsx'
 import StoreProvider from './shared/providers/StoreProvider.jsx'
-
-import '@visa/nova-styles/styles.css'
-import '@visa/nova-styles/themes/visa-light/index.css'
-import './styles/index.css'
 
 const ProjectPage = lazy(() => import('./features/projects/pages/ProjectPage.jsx'))
 const SourcesPage = lazy(() => import('./features/projects/pages/SourcesPage.jsx'))
@@ -48,8 +46,11 @@ const root = createRoot(document.getElementById('root'))
 
 root.render(
   <React.StrictMode>
-    <StoreProvider>
-      <RouterProvider router={router} />
-    </StoreProvider>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <StoreProvider>
+        <RouterProvider router={router} />
+      </StoreProvider>
+    </ThemeProvider>
   </React.StrictMode>,
 )

@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
+import { Stack } from '@mui/material'
+
 import { resultsOpened, selectResults } from '../../../store/processingSlice.js'
 
 import ImageView from '../../../shared/components/ImageView.jsx'
@@ -20,9 +22,9 @@ export default function ProcessingPage() {
   }, [dispatch])
 
   return (
-    <>
+    <Stack spacing={3}>
       <ProcessingSettings />
       <ImageView results imageIdsOrUrls={Object.values(results).flatMap(arr => arr)} />
-    </>
+    </Stack>
   )
 }

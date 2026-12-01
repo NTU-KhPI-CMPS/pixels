@@ -1,159 +1,53 @@
-import { useId, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
-import { GenericCloseTiny, GenericMenuLow } from '@visa/nova-icons-react'
-import {
-  Button,
-  DropdownButton,
-  Link,
-  Nav,
-  NavAppName,
-  Tab,
-  Tabs,
-  Typography,
-  Utility,
-  UtilityFragment,
-} from '@visa/nova-react'
+import { AppBar, Container, IconButton, Tab, Tabs, Toolbar, Typography } from '@mui/material'
+import ArrowBackIcon from '@mui/icons-material/ArrowBackOutlined'
 
 import { selectSelectedProject } from '../../store/projectSlice.js'
 
 export const Navigation = () => {
-  const id = useId()
-
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const location = useLocation()
 
   const selectedProject = useSelector(selectSelectedProject)
 
-  const onToggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen)
+  const isProjectsPage = location.pathname === '/'
+
+  const tabs = [{ label: 'Sources', path: '/sources' }]
+
+  if (selectedProject?.files?.length > 0) {
+    tabs.push({ label: 'Processing', path: '/processing' }, { label: 'Results', path: '/results' })
   }
 
-  const tabs = (
-    <>
-      <Tab>
-        <Button
-          buttonSize="large"
-          colorScheme="tertiary"
-          aria-current={location.pathname.endsWith('/') ? 'page' : undefined}
-          element={<a href="./">Projects</a>}
-        />
-      </Tab>
-      {selectedProject && (
-        <Tab>
-          <Button
-            buttonSize="large"
-            colorScheme="tertiary"
-            aria-current={location.pathname.endsWith('/sources') ? 'page' : undefined}
-            element={<a href="./sources">Sources</a>}
-          />
-        </Tab>
-      )}
-      {selectedProject?.files?.length > 0 && (
-        <>
-          <Tab>
-            <Button
-              buttonSize="large"
-              colorScheme="tertiary"
-              aria-current={location.pathname.endsWith('/processing') ? 'page' : undefined}
-              element={<a href="./processing">Processing</a>}
-            />
-          </Tab>
-          <Tab>
-            <Button
-              buttonSize="large"
-              colorScheme="tertiary"
-              aria-current={location.pathname.endsWith('/results') ? 'page' : undefined}
-              element={<a href="./results">Results</a>}
-            />
-          </Tab>
-        </>
-      )}
-    </>
-  )
+  const current = tabs.find(tab => tab.path === location.pathname)
 
   return (
-    <div>
-      <Link alternate skipLink href="#content">
-        Skip to content
-      </Link>
-      <UtilityFragment vJustifyContent="between">
-        <Nav
-          id={id}
-          alternate
-          orientation="horizontal"
-          tag="header"
-        >
-          <>
-            <UtilityFragment vContainerHide="desktop">
-              <DropdownButton
-                aria-controls={`${id}-mobile-menu`}
-                aria-expanded={mobileMenuOpen ? 'true' : 'false'}
-                aria-describedby={`${id}-mobile-menu-notifications-badge`}
-                aria-label="open menu"
-                buttonSize="large"
-                colorScheme="tertiary"
-                iconButton
-                id={`${id}-mobile-menu-button`}
-                onClick={onToggleMobileMenu}
-              >
-                {mobileMenuOpen ? (
-                  <GenericCloseTiny />
-                ) : (
-                  <>
-                    <GenericMenuLow />
-                  </>
-                )}
-              </DropdownButton>
-            </UtilityFragment>
-            <UtilityFragment vFlex vGap={16}>
-              <Link
-                aria-label="Application Name Home"
-                href="./projects"
-                id={`${id}-home-link`}
-                noUnderline
-                style={{ backgroundColor: 'transparent' }}
-              >
-                <NavAppName>
-                  <Utility
-                    vContainerHide="xs"
-                    element={<Typography variant="headline-3">Pixels</Typography>}
-                  />
-                </NavAppName>
-              </Link>
-            </UtilityFragment>
-            <UtilityFragment
-              vFlex
-              vJustifyContent="end"
-              vFlexGrow
-              vMarginLeft="auto"
-              vContainerHide="mobile"
-            >
-              <nav aria-label="Label for alternate horizontal example with active element">
-                <UtilityFragment vGap={4}>
-                  <Tabs>
-                    {tabs}
-                  </Tabs>
-                </UtilityFragment>
-              </nav>
-            </UtilityFragment>
-          </>
-        </Nav>
-      </UtilityFragment>
-      <UtilityFragment vContainerHide="desktop" vHide={!mobileMenuOpen}>
-        <Nav
-          alternate
-          aria-label="Label for alternate horizontal example with active element"
-          aria-hidden={!mobileMenuOpen}
-          id={`${id}-mobile-menu`}
-          orientation="vertical"
-        >
-          <Tabs orientation="vertical">
-            {tabs}
-          </Tabs>
-        </Nav>
-      </UtilityFragment>
-    </div>
+    <AppBar position="sticky" color="inherit" elevation={1}>
+      <Container maxWidth="xl">
+        <Toolbar disableGutters sx={{ gap: 2 }}>
+          {!isProjectsPage && (
+            <IconButton edge="start" title="Back to projects" component={Link} to="/">
+              <ArrowBackIcon />
+            </IconButton>
+          )}
+          {isProjectsPage ? (
+            <Typography variant="h6" component="h1">
+              Pixels
+            </Typography>
+          ) : (
+            <Typography variant="h6" component="h1" noWrap sx={{ display: { xs: 'none', sm: 'block' } }}>
+              {selectedProject?.name}
+            </Typography>
+          )}
+          {!isProjectsPage && (
+            <Tabs value={current?.path ?? false} variant="scrollable" sx={{ ml: 'auto' }}>
+              {tabs.map(tab => (
+                <Tab key={tab.path} label={tab.label} value={tab.path} component={Link} to={tab.path} />
+              ))}
+            </Tabs>
+          )}
+        </Toolbar>
+      </Container>
+    </AppBar>
   )
 }

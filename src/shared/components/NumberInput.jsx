@@ -1,6 +1,6 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 
-import { Input, InputContainer, InputMessage, Label } from '@visa/nova-react'
+import { TextField } from '@mui/material'
 
 export default function NumberInput(
   {
@@ -10,15 +10,15 @@ export default function NumberInput(
     step = 1,
     initialValue = min,
     description,
+    oddOnly,
     ...other
   }) {
 
-  const id = useId()
   const [value, setValue] = useState(initialValue)
 
   function blurred() {
     setValue((value) => {
-      const rounded = other.oddOnly ? roundFloatToNearestOddInt(value) : Math.round(value)
+      const rounded = oddOnly ? roundFloatToNearestOddInt(value) : Math.round(value)
       return Math.min(max, Math.max(min, rounded))
     })
   }
@@ -37,29 +37,16 @@ export default function NumberInput(
   }
 
   return (
-    <div className="full-width">
-      <Label htmlFor={id}>
-        {title}
-      </Label>
-
-      <InputContainer>
-        <Input
-          id={id}
-          type="number"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          aria-describedby={`${id}-message`}
-          onChange={event => setValue(event.target.value)}
-          onBlur={blurred}
-          {...other}
-        />
-      </InputContainer>
-
-      <InputMessage id={`${id}-message`}>
-        {description ? `${description} (${min} - ${max})` : `${min} - ${max}`}
-      </InputMessage>
-    </div>
+    <TextField
+      fullWidth
+      type="number"
+      label={title}
+      value={value}
+      helperText={description ? `${description} (${min} - ${max})` : `${min} - ${max}`}
+      slotProps={{ htmlInput: { min, max, step } }}
+      onChange={event => setValue(event.target.value)}
+      onBlur={blurred}
+      {...other}
+    />
   )
 }
