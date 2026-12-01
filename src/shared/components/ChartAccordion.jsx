@@ -1,6 +1,7 @@
 import { Fragment, useRef } from 'react'
 
-import { Accordion, AccordionHeading, AccordionPanel, AccordionToggleIcon } from '@visa/nova-react'
+import { Accordion, AccordionDetails, AccordionSummary, Typography } from '@mui/material'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { Chart } from 'react-google-charts'
 
 const options = {
@@ -35,14 +36,15 @@ export default function ChartAccordion({ title, chartTitles, charts }) {
   }
 
   return (
-    <Accordion onToggle={redraw}>
-      <AccordionHeading buttonSize="large" colorScheme="secondary">
-        <AccordionToggleIcon />
-        {title}
-      </AccordionHeading>
-      <AccordionPanel className="no-horizontal-padding">
+    <Accordion slotProps={{ transition: { onEntered: redraw } }}>
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+        <Typography component="span">
+          {title}
+        </Typography>
+      </AccordionSummary>
+      <AccordionDetails sx={{ '& .google-visualization-tooltip': { pointerEvents: 'none' } }}>
         {renderedCharts}
-      </AccordionPanel>
+      </AccordionDetails>
     </Accordion>
   )
 }

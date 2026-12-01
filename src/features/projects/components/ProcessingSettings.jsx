@@ -2,14 +2,15 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import {
   Accordion,
-  AccordionHeading,
-  AccordionPanel,
-  AccordionToggleIcon,
+  AccordionActions,
+  AccordionDetails,
+  AccordionSummary,
   Button,
   Divider,
+  Stack,
   Typography,
-  Utility,
-} from '@visa/nova-react'
+} from '@mui/material'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 
 import { projectActions, selectSelectedProject } from '../../../store/projectSlice.js'
 
@@ -34,14 +35,15 @@ export default function ProcessingSettings() {
 
   return (
     <Accordion>
-      <AccordionHeading buttonSize="large" colorScheme="secondary">
-        <AccordionToggleIcon />
-        Processing Settings
-      </AccordionHeading>
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+        <Typography component="span">
+          Processing Settings
+        </Typography>
+      </AccordionSummary>
 
-      <AccordionPanel>
-        <form onSubmit={onSubmit}>
-          <Utility vFlex vFlexCol vGap={10}>
+      <form onSubmit={onSubmit}>
+        <AccordionDetails>
+          <Stack spacing={3} divider={<Divider />}>
             <Stage
               title="1. Preprocessing"
               description="Prepares the image: removes the microscope info bar and smooths out fine noise."
@@ -64,8 +66,6 @@ export default function ProcessingSettings() {
                 initialValue={settings.blurSize}
               />
             </Stage>
-
-            <Divider />
 
             <Stage
               title="2. Binarization"
@@ -90,8 +90,6 @@ export default function ProcessingSettings() {
               />
             </Stage>
 
-            <Divider />
-
             <Stage
               title="3. Cleanup"
               description="Removes small specks and separates features that touch through thin bridges."
@@ -105,8 +103,6 @@ export default function ProcessingSettings() {
                 initialValue={settings.openSize}
               />
             </Stage>
-
-            <Divider />
 
             <Stage
               title="4. Feature Filtering"
@@ -125,31 +121,33 @@ export default function ProcessingSettings() {
                 initialValue={settings.maxArea}
               />
             </Stage>
-          </Utility>
+          </Stack>
+        </AccordionDetails>
 
-          <Utility vFlex vJustifyContent="end" vMarginTop={10}>
-            <Button type="submit">
-              Save
-            </Button>
-          </Utility>
-        </form>
-      </AccordionPanel>
+        <AccordionActions>
+          <Button variant="contained" type="submit">
+            Save
+          </Button>
+        </AccordionActions>
+      </form>
     </Accordion>
   )
 }
 
 function Stage({ title, description, children }) {
   return (
-    <Utility vFlex vFlexCol vGap={6}>
-      <Typography tag="h3" variant="subtitle-2">
-        {title}
-      </Typography>
-      <Typography variant="body-3">
-        {description}
-      </Typography>
-      <Utility className="flex-container">
+    <Stack spacing={2}>
+      <div>
+        <Typography variant="subtitle1" component="h3">
+          {title}
+        </Typography>
+        <Typography variant="body2" color="textSecondary">
+          {description}
+        </Typography>
+      </div>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         {children}
-      </Utility>
-    </Utility>
+      </Stack>
+    </Stack>
   )
 }

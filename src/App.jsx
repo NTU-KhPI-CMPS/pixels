@@ -1,7 +1,7 @@
 import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { Utility } from '@visa/nova-react'
+import { Container } from '@mui/material'
 
 import { selectLoading } from './store/processingSlice.js'
 import { selectSelectedProject } from './store/projectSlice.js'
@@ -31,9 +31,9 @@ export default function App() {
   return (
     <LoadingIndicator loading={isLoading}>
       <Navigation />
-      <Utility vMargin={20} id="content">
+      <Container component="main" maxWidth="xl" sx={{ py: 3 }}>
         {outlet}
-      </Utility>
+      </Container>
     </LoadingIndicator>
   )
 }

@@ -2,13 +2,14 @@ import React, { lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { createTheme, CssBaseline, ThemeProvider } from '@mui/material'
 
 import App from './App.jsx'
 import StoreProvider from './shared/providers/StoreProvider.jsx'
 
-import '@visa/nova-styles/styles.css'
-import '@visa/nova-styles/themes/visa-light/index.css'
-import './styles/index.css'
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/500.css'
+import '@fontsource/roboto/700.css'
 
 const ProjectPage = lazy(() => import('./features/projects/pages/ProjectPage.jsx'))
 const SourcesPage = lazy(() => import('./features/projects/pages/SourcesPage.jsx'))
@@ -44,12 +45,22 @@ const router = createBrowserRouter([
   },
 ], { basename: import.meta.env.BASE_URL })
 
+const theme = createTheme({
+  palette: {
+    primary: { main: '#1434CB' },
+    background: { default: '#F5F5F5' },
+  },
+})
+
 const root = createRoot(document.getElementById('root'))
 
 root.render(
   <React.StrictMode>
-    <StoreProvider>
-      <RouterProvider router={router} />
-    </StoreProvider>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <StoreProvider>
+        <RouterProvider router={router} />
+      </StoreProvider>
+    </ThemeProvider>
   </React.StrictMode>,
 )

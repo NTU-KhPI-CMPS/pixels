@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
-import { Utility, Typography } from '@visa/nova-react'
+import { Stack, Typography } from '@mui/material'
 
 import { useHistogram } from '../../../shared/hooks/useHistogram.js'
 import { resultsOpened, selectStats } from '../../../store/processingSlice.js'
@@ -68,8 +68,8 @@ export default function ResultsPage() {
   }, [dispatch])
 
   return (
-    <Utility vFlex vFlexCol vGap={10}>
-      <Typography tag="h2" variant="headline-2">
+    <Stack spacing={2} useFlexGap>
+      <Typography variant="h5" component="h2">
         Binarization statistics
       </Typography>
       <Grid
@@ -77,7 +77,7 @@ export default function ResultsPage() {
         data={binarizationData}
       />
 
-      <Typography tag="h2" variant="headline-2">
+      <Typography variant="h5" component="h2">
         Contours statistics
       </Typography>
       <Grid
@@ -85,7 +85,7 @@ export default function ResultsPage() {
         data={contoursData}
       />
 
-      <Typography tag="h2" variant="headline-2">
+      <Typography variant="h5" component="h2">
         Angle statistics
       </Typography>
       <Grid
@@ -93,19 +93,21 @@ export default function ResultsPage() {
         data={angleData}
       />
 
-      <Typography tag="h2" variant="headline-2">
+      <Typography variant="h5" component="h2">
         Distributions
       </Typography>
-      <ChartAccordion
-        title="Area and Perimeter Distribution"
-        chartTitles={['Area Distribution', 'Perimeter Distribution']}
-        charts={[areaHistogramData, perimeterHistogramData]}
-      />
-      <ChartAccordion
-        title="Aspect Ratio and Angle Distribution"
-        chartTitles={['Aspect Ratio Distribution', 'Angle Distribution']}
-        charts={[ratioHistogramData, angleHistogramData]}
-      />
-    </Utility>
+      <div>
+        <ChartAccordion
+          title="Area and Perimeter Distribution"
+          chartTitles={['Area Distribution', 'Perimeter Distribution']}
+          charts={[areaHistogramData, perimeterHistogramData]}
+        />
+        <ChartAccordion
+          title="Aspect Ratio and Angle Distribution"
+          chartTitles={['Aspect Ratio Distribution', 'Angle Distribution']}
+          charts={[ratioHistogramData, angleHistogramData]}
+        />
+      </div>
+    </Stack>
   )
 }

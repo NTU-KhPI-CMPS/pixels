@@ -1,16 +1,18 @@
 import Image from './Image.jsx'
-import { Divider } from '@visa/nova-react'
-
-import styles from '../../styles/shared/ImageView.module.css'
+import { Divider, ImageList, ImageListItem, useMediaQuery } from '@mui/material'
 
 export default function ImageView({ imageIdsOrUrls, results = false }) {
+
+  const cols = useMediaQuery(theme => theme.breakpoints.up('md')) ? 3 : 1
 
   const images = imageIdsOrUrls.flatMap((image, index) => {
     const elements = []
 
     if (results && index !== 0 && index % 3 === 0) {
       elements.push((
-        <Divider key={`${index}-divider`} className={styles.divider} />
+        <ImageListItem key={`${index}-divider`} cols={cols}>
+          <Divider />
+        </ImageListItem>
       ))
     }
 
@@ -28,8 +30,8 @@ export default function ImageView({ imageIdsOrUrls, results = false }) {
   })
 
   return (
-    <div className={styles.gridContainer}>
+    <ImageList cols={cols} gap={16}>
       {images}
-    </div>
+    </ImageList>
   )
 }

@@ -1,9 +1,6 @@
-import { useRef } from 'react'
-import { Button } from '@visa/nova-react'
+import { Button } from '@mui/material'
 
 export default function FileInput({ title, accept, handler }) {
-
-  const inputRef = useRef(null)
 
   async function fileSelected(event) {
     if (event.target.files && event.target.files.length > 0) {
@@ -13,18 +10,14 @@ export default function FileInput({ title, accept, handler }) {
   }
 
   return (
-    <div>
+    <Button variant="contained" component="label" sx={{ textAlign: 'center' }}>
+      {title}
       <input
-        ref={inputRef}
         type="file"
-        id="fileInput"
         accept={accept}
-        style={{ display: 'none' }}
+        hidden
         onChange={fileSelected}
       />
-      <Button onClick={() => inputRef.current.click()}>
-        {title}
-      </Button>
-    </div>
+    </Button>
   )
 }

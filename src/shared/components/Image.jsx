@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
-import { Button } from '@visa/nova-react'
-import { GenericDeleteTiny } from '@visa/nova-icons-react'
+import { Fab, ImageListItem } from '@mui/material'
+import DeleteIcon from '@mui/icons-material/Delete'
 
 import { deleteImage, getImage } from '../utils/indexedDBUtils.js'
 import { projectActions } from '../../store/projectSlice.js'
-
-import styles from '../../styles/shared/Image.module.css'
 
 export default function Image({ results, alt, image }) {
 
@@ -49,19 +47,23 @@ export default function Image({ results, alt, image }) {
   }
 
   return (
-    <div className={styles.container}>
+    <ImageListItem>
       {!results && (
-        <Button title="Delete this image" className={styles.closeButton} onClick={deleteImageClicked}>
-          <GenericDeleteTiny />
-        </Button>
+        <Fab
+          size="small"
+          title="Delete this image"
+          sx={{ position: 'absolute', top: 8, right: 8 }}
+          onClick={deleteImageClicked}
+        >
+          <DeleteIcon />
+        </Fab>
       )}
       <img
         ref={imgRef}
-        className={styles.img}
         src={url}
         alt={alt}
         onClick={onFullScreen}
       />
-    </div>
+    </ImageListItem>
   )
 }
