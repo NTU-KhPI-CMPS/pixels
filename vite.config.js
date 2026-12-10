@@ -26,20 +26,9 @@ export default defineConfig({
         name: 'Pixels',
         short_name: 'Pixels',
         theme_color: '#1434CB',
-        background_color: '#F5F5F5',
         icons: [
-          {
-            src: 'logo-512x512.png',
-            type: 'image/png',
-            sizes: '512x512',
-            purpose: 'any',
-          },
-          {
-            src: 'logo-512x512.png',
-            type: 'image/png',
-            sizes: '512x512',
-            purpose: 'maskable',
-          },
+          { src: 'logo.png', sizes: '512x512' },
+          { src: 'logo.png', sizes: '512x512', purpose: 'maskable' },
         ],
       },
     }),
